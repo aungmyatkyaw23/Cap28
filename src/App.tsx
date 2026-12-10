@@ -99,8 +99,8 @@ function AuthGate() {
   return (
     <main className="auth-layout">
       <section className="auth-panel">
-        <a className="brand auth-brand" href="#top" aria-label="Cap28 home"><div className="logo-icon"><span className="icon-part">C</span><span className="icon-part-28">28</span></div><span className="brand-text">Cap28</span></a>
-        <div className="auth-copy"><span className="eyebrow"><span className="eyebrow-line" /> YOUR WEEK, IN BALANCE</span><h1>Work hours,<br /><span>without the guesswork.</span></h1><p>Track your shifts, see what’s left, and keep your week on course.</p></div>
+        <a className="brand auth-brand" href="#top" aria-label="Cap28 home">Cap28</a>
+        <div className="auth-copy"><span className="eyebrow">YOUR WEEK, IN BALANCE</span><h1>Work hours,<br /><span>without the guesswork.</span></h1><p>Track your shifts, see what’s left, and keep your week on course.</p></div>
         <form className="auth-form" onSubmit={submit}>
           <div><span className="section-label">{mode === 'signin' ? 'WELCOME BACK' : 'GET STARTED'}</span><h2>{mode === 'signin' ? 'Sign in to Cap28' : 'Create your account'}</h2></div>
           <label>Email address<input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></label>
@@ -110,7 +110,6 @@ function AuthGate() {
           <button className="button button-primary auth-submit" type="submit" disabled={busy || !SUPABASE_URL || !SUPABASE_KEY}>{busy ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}<span>→</span></button>
           <p className="auth-switch">{mode === 'signin' ? 'New to Cap28?' : 'Already have an account?'} <button type="button" onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage(''); }}>{mode === 'signin' ? 'Create an account' : 'Sign in'}</button></p>
         </form>
-        <p className="auth-footnote">⌑ &nbsp;Your work hours are private to your account.</p>
       </section>
       <aside className="auth-preview" aria-label="Cap28 weekly overview preview"><div className="preview-orbit orbit-one"/><div className="preview-orbit orbit-two"/><div className="preview-card"><div className="preview-top"><span className="preview-mark">C28</span><span>THIS WEEK <i /></span></div><div className="preview-caption">Hours worked</div><div className="preview-total">18<span>h</span> 24<span>m</span></div><div className="preview-track"><i /></div><div className="preview-foot"><span>9h 36m left</span><span>of 28 hours</span></div><div className="preview-shift"><span className="preview-shift-icon">◷</span><div><b>Today’s shift</b><small>09:12 — In progress</small></div><strong>02:48</strong></div></div><div className="preview-label">A little more clarity<br />for every work week.</div></aside>
     </main>
@@ -352,17 +351,13 @@ function TrackerApp({ user, initialSession, onSignOut }: { user: AuthUser; initi
     <main className="app-shell">
       <header className="topbar">
         <a className="brand" href="#top" aria-label="Cap28 home">
-          <div className="logo-icon">
-            <span className="icon-part">C</span>
-            <span className="icon-part-28">28</span>
-          </div>
           <span className="brand-text">Cap28</span>
         </a>
         <button className="account-button" onClick={onSignOut}><span className="account-avatar">{user.email.slice(0, 1).toUpperCase()}</span><span>{user.email}</span><b>Sign out</b></button>
       </header>
 
       <section className="intro" id="top">
-        <div className="eyebrow"><span className="eyebrow-line" /> YOUR WORK WEEK</div>
+        <div className="eyebrow">YOUR WORK WEEK</div>
         <h1>Make every hour<br /><span>count.</span></h1>
         <p>A clear view of your part-time hours, all week long.</p>
       </section>

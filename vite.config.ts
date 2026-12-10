@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'assets/*.png', 'assets/*.svg'],
+      includeAssets: ['favicon.png', 'assets/*.png', 'assets/*.svg'],
       manifest: {
         name: 'Cap28',
         short_name: 'Cap28',
@@ -18,19 +18,19 @@ export default defineConfig({
         display: 'standalone',
         icons: [
           {
-            src: 'favicon.svg',
+            src: 'favicon.png',
             sizes: '192x192',
             type: 'image/svg+xml',
             purpose: 'any',
           },
           {
-            src: 'favicon.svg',
+            src: 'favicon.png',
             sizes: '512x512',
             type: 'image/svg+xml',
             purpose: 'any',
           },
           {
-            src: 'favicon.svg',
+            src: 'favicon.png',
             sizes: '512x512',
             type: 'image/svg+xml',
             purpose: 'maskable',
