@@ -1,11 +1,15 @@
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --bg-color: #f6f7f3;
-  --ink: #233a2e;
-  --green: #52795a;
-  --line: #e5e9e1;
-  --muted: #7e8b82;
-  --paper: #ffffff;
+  --bg-color: #eaf1f6;
+  --ink: #202b45;
+  --accent: #5b6deb;
+  --accent-strong: #4055ce;
+  --accent-soft: #e8ecff;
+  --coral: #ff796f;
+  --teal: #31a9a2;
+  --line: rgba(255,255,255,.45);
+  --muted: #68758c;
+  --paper: rgba(255,255,255,.32);
   color: var(--ink);
   background: var(--bg-color);
   font-synthesis: none;
@@ -17,7 +21,39 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+html { min-height: 100%; background: var(--bg-color); }
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: transparent;
+}
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: -24%;
+  background:
+    radial-gradient(ellipse at 14% 20%, rgba(104,128,255,.56), transparent 35%),
+    radial-gradient(ellipse at 82% 15%, rgba(255,132,123,.42), transparent 32%),
+    radial-gradient(ellipse at 76% 82%, rgba(66,196,181,.44), transparent 37%),
+    radial-gradient(ellipse at 27% 78%, rgba(177,153,255,.46), transparent 36%);
+  filter: blur(55px) saturate(125%);
+  transform: translate3d(-1%, -1%, 0) scale(1.04);
+  animation: liquid-mesh-drift 24s ease-in-out infinite alternate;
+  content: '';
+  pointer-events: none;
+}
+#root { position: relative; min-height: 100vh; }
+@keyframes liquid-mesh-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1.03) rotate(-2deg); }
+  to { transform: translate3d(1.5%, 1%, 0) scale(1.08) rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
 button,input { font: inherit; }
-button:focus-visible,input:focus-visible,a:focus-visible { outline: 3px solid #abc8a9; outline-offset: 3px; }
-::selection { background: #dce9d8; color: var(--ink); }
+button:focus-visible,input:focus-visible,a:focus-visible { outline: 3px solid rgba(91,109,235,.62); outline-offset: 3px; }
+::selection { background: rgba(91,109,235,.2); color: var(--ink); }
